@@ -1,0 +1,15 @@
+﻿build/
+*.bin
+*.elf
+*.map
+*.obj
+.ninja_*
+*.pyc
+__pycache__/
+managed_components/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+sdkconfig
+sdkconfig.old
+.vscode/

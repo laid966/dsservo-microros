@@ -1,0 +1,5 @@
+uint8[] ids
+uint16[] positions
+uint16[] times_ms
+---
+bool success

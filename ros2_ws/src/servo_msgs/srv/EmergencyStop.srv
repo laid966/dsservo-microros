@@ -1,0 +1,4 @@
+# false = emergency stop, true = recover
+bool recover
+---
+bool success
