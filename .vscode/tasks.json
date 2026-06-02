@@ -1,0 +1,198 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        // ============================
+        //  ESP-IDF 构建 (Windows)
+        // ============================
+        {
+            "label": "ESP32: Build",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py build"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": ["absolute"],
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP32: Build & Flash",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py build && idf.py -p COM6 flash"
+            ],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP32: Flash Only",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py -p COM6 flash"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always"
+            }
+        },
+        {
+            "label": "ESP32: Monitor",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py -p COM6 monitor"
+            ],
+            "problemMatcher": [],
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP32: Full Clean & Build",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py fullclean && idf.py build"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always"
+            }
+        },
+        {
+            "label": "ESP32: menuconfig",
+            "type": "shell",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "cd /d ${workspaceFolder} && d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat && idf.py menuconfig"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always"
+            }
+        },
+
+        // ============================
+        //  ROS2 构建 (WSL)
+        // ============================
+        {
+            "label": "ROS2: Build Workspace",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                "cd /mnt/d/servo_1/dsservo2/ros2_ws && . /opt/ros/humble/setup.sh && colcon build --symlink-install"
+            ],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "ROS2: Start micro-ROS Agent",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                "cd /mnt/d/servo_1/dsservo2/ros2_ws && . install/local_setup.sh && ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 115200"
+            ],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ROS2: Run Controller",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                "cd /mnt/d/servo_1/dsservo2/ros2_ws && . install/local_setup.sh && ros2 run servo_controller servo_controller"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+
+        // ============================
+        //  快捷测试命令 (WSL)
+        // ============================
+        {
+            "label": "ROS2: Echo Servo State",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                ". /opt/ros/humble/setup.sh && ros2 topic echo /servo_state"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "ROS2: Command Servo 1 → 2000",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                ". /opt/ros/humble/setup.sh && ros2 topic pub --once /servo_command servo_msgs/msg/ServoCommand \"{id: 1, position: 2000, time_ms: 500}\""
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            }
+        },
+        {
+            "label": "ROS2: Emergency Stop",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash", "-c",
+                ". /opt/ros/humble/setup.sh && ros2 service call /servo_emergency_stop servo_msgs/srv/EmergencyStop \"{recover: false}\""
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            }
+        }
+    ]
+}

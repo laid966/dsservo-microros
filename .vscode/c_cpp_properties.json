@@ -1,0 +1,36 @@
+{
+    "configurations": [
+        {
+            "name": "ESP32-P4 (Windows)",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            "includePath": [
+                "${workspaceFolder}/main",
+                "${workspaceFolder}/components/ds_servo/include",
+                "${workspaceFolder}/components/ds_servo",
+                "${workspaceFolder}/components/micro_ros/include",
+                "${workspaceFolder}/components/micro_ros/include_override",
+                "${workspaceFolder}/build/config"
+            ],
+            "defines": [
+                "ESP_PLATFORM",
+                "PLATFORM_NAME_FREERTOS",
+                "SOC_ADC_SUPPORTED",
+                "SOC_UART_SUPPORTED"
+            ],
+            "cppStandard": "c++17",
+            "cStandard": "c17",
+            "intelliSenseMode": "linux-gcc-arm"
+        },
+        {
+            "name": "ROS2 (WSL)",
+            "includePath": [
+                "${workspaceFolder}/ros2_ws/src/servo_msgs",
+                "/opt/ros/humble/include/**"
+            ],
+            "defines": [],
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}

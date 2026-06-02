@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "espressif.esp-idf-extension",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "ms-vscode-remote.remote-wsl",
+        "twxs.cmake",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "usernamehw.errorlens"
+    ]
+}

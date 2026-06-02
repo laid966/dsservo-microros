@@ -1,0 +1,87 @@
+{
+    // ==============================================
+    //  ESP-IDF (Windows 端)
+    // ==============================================
+    "idf.portWin": "COM6",
+    "idf.espIdfPathWin": "d:\\eeeessspppp\\v5.4.4\\esp-idf",
+    "idf.toolsPathWin": "d:\\222222",
+    "idf.pythonInstallPath": "d:\\222222\\tools\\idf-python\\3.11.2\\python.exe",
+    "idf.flashType": "UART",
+    "idf.buildPath": "${workspaceFolder}/build",
+    "idf.customExtraVars": {
+        "IDF_TARGET": "esp32p4"
+    },
+
+    // ==============================================
+    //  C/C++ IntelliSense
+    // ==============================================
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.cStandard": "c17",
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-arm",
+    "C_Cpp.errorSquiggles": "enabled",
+
+    // ==============================================
+    //  文件排除 (不在资源管理器中显示编译产物)
+    // ==============================================
+    "files.exclude": {
+        "build": true,
+        "**/.git": true,
+        "components/micro_ros/micro_ros_src": true,
+        "components/micro_ros/micro_ros_dev": true
+    },
+    "files.watcherExclude": {
+        "build/**": true,
+        "components/micro_ros/micro_ros_src/**": true,
+        "components/micro_ros/micro_ros_dev/**": true
+    },
+
+    // ==============================================
+    //  搜索排除
+    // ==============================================
+    "search.exclude": {
+        "build": true,
+        "components/micro_ros/micro_ros_src": true,
+        "components/micro_ros/micro_ros_dev": true,
+        "components/micro_ros/include": true,
+        "components/micro_ros/libmicroros.a": true
+    },
+
+    // ==============================================
+    //  编辑器设置
+    // ==============================================
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [100],
+    "editor.renderWhitespace": "boundary",
+    "editor.formatOnSave": false,
+
+    // ==============================================
+    //  终端配置
+    // ==============================================
+    "terminal.integrated.defaultProfile.windows": "ESP-IDF",
+    "terminal.integrated.profiles.windows": {
+        "ESP-IDF": {
+            "path": "cmd.exe",
+            "args": ["/k", "d:\\eeeessspppp\\v5.4.4\\esp-idf\\export.bat"]
+        },
+        "WSL Ubuntu": {
+            "path": "wsl.exe",
+            "args": []
+        },
+        "PowerShell": {
+            "source": "PowerShell"
+        }
+    },
+
+    // ==============================================
+    //  关联文件类型
+    // ==============================================
+    "files.associations": {
+        "*.msg": "yaml",
+        "*.srv": "yaml",
+        "*.cmake": "cmake",
+        "sdkconfig": "properties",
+        "*.mk": "makefile"
+    }
+}

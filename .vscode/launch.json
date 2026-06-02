@@ -1,0 +1,46 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ESP32: OpenOCD Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "miDebuggerPath": "d:\\222222\\tools\\riscv32-esp-elf\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gdb.exe",
+            "program": "${workspaceFolder}/build/dsservo2.elf",
+            "cwd": "${workspaceFolder}",
+            "setupCommands": [
+                {
+                    "text": "target extended-remote :3333"
+                },
+                {
+                    "text": "set remote hardware-watchpoint-limit 2"
+                },
+                {
+                    "text": "mon reset halt"
+                },
+                {
+                    "text": "maintenance flush register-cache"
+                }
+            ],
+            "externalConsole": false,
+            "logging": {
+                "engineLogging": true
+            }
+        },
+        {
+            "name": "ROS2: Attach Python (WSL)",
+            "type": "python",
+            "request": "attach",
+            "connect": {
+                "host": "127.0.0.1",
+                "port": 5678
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/ros2_ws/src",
+                    "remoteRoot": "/mnt/d/servo_1/dsservo2/ros2_ws/src"
+                }
+            ]
+        }
+    ]
+}
