@@ -1,20 +1,30 @@
-﻿build/
+# ESP-IDF managed dependencies
+managed_components/
+
+# ESP-IDF build artifacts
+build/
+sdkconfig
+sdkconfig.old
 *.bin
 *.elf
 *.map
+*.o
 *.obj
-*.pyc
-__pycache__/
-.ninja_*
-managed_components/
+*.a
+*.ninja_deps
+*.ninja_log
+
+# ROS2 build artifacts
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
-sdkconfig
-sdkconfig.defaults
-sdkconfig.old
+
+# IDE
 .vscode/
-bootloader/
-tools/
-project_doc.md
-rmdir
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

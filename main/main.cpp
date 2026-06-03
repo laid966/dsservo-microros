@@ -19,12 +19,12 @@
 #define SERVO_FACTORY_BAUD  115200
 #define SERVO_FREQ_HZ       30
 
- //constexpr uint8_t SERVO_IDS[] = { 10, 11, 12, 13, 14, 15, 16, 17,
-   //                               18, 19, 20, 21, 22, 23, 24, 25,
-     //                              26, 27, 28, 29, 30, 31, 32, 33,
-       //                            34, 35, 36, 37, 38, 39, 40 ,41};
-// constexpr uint8_t SERVO_IDS[] = { 14, 20, 29, 30 };
+//constexpr uint8_t SERVO_IDS[] = { 10, 11, 12, 13, 14, 15, 16, 17,
+//                                   18, 19, 20, 21, 22, 23, 24, 25,
+//                                    26, 27, 28, 29, 30, 31, 32, 33,
+//                                    34, 35, 36, 37, 38, 39, 40 ,41};
 constexpr uint8_t SERVO_IDS[] = { 1 };
+//constexpr uint8_t SERVO_IDS[] = { 1 };
 constexpr int     SERVO_COUNT = sizeof(SERVO_IDS) / sizeof(SERVO_IDS[0]);
 
 // ============================================================
@@ -409,7 +409,7 @@ static void servo_task(void *arg) {
             uint8_t id = SERVO_IDS[i];
             TrackState &t = g_track[id];
             if (!t.active) continue;
-            g_servo.setPosition(id, t.target, 40);
+            g_servo.setPosition(id, t.target, 50);
             t.active = false;
         }
 
@@ -429,8 +429,8 @@ static void servo_task(void *arg) {
             }
         }
 
-        // ============ 感知: 手动查询模式 ============
-        if (false) {  // tick % 3 == 0 — 关闭自动感知, 手动发251查询
+        // ============ 感知: 每3轮 (10Hz) ============
+        if (tick % 3 == 0) {
             ServoSnapshot local[MAX_SERVO_SLOTS + 1] = {};
             read_all_servos(local, SERVO_IDS, SERVO_COUNT);
 

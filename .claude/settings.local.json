@@ -146,7 +146,16 @@
       "PowerShell(git *)",
       "PowerShell(Get-Content 'E:\\\\ClaudeData\\\\config\\\\projects\\\\D--servo-1-dsservo2\\\\88254bba-e5eb-4c7d-8d16-ee2c6cecb11c.jsonl' | ForEach-Object { try { $obj = $_ | ConvertFrom-Json; if \\($obj.type -eq 'user' -and $obj.message.role -eq 'user'\\) { $content = $obj.message.content; if \\($content -is [string]\\) { Write-Host \\('USER: ' + $content\\) } else { Write-Host 'USER: [complex content]' } } elseif \\($obj.type -eq 'assistant' -and $obj.message.content\\) { $texts = $obj.message.content | Where-Object { $_.type -eq 'text' } | ForEach-Object { $_.text }; if \\($texts\\) { Write-Host \\('ASSISTANT: ' + \\($texts -join ' '\\).Substring\\(0, [Math]::Min\\(500, \\($texts -join ' '\\).Length\\)\\)\\) } } } catch {} } 2>$null)",
       "PowerShell(if \\(Test-Path \"D:\\\\servo_1\\\\dsservo2\\\\ros2_ws\"\\) { Get-ChildItem -Path \"D:\\\\servo_1\\\\dsservo2\\\\ros2_ws\" -Recurse -Depth 3 -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName } } else { Write-Host \"ros2_ws not found\" })",
-      "Bash(xxd -l 200 \"D:\\\\servo_1\\\\dsservo2\\\\main\\\\main.cpp\")"
+      "Bash(xxd -l 200 \"D:\\\\servo_1\\\\dsservo2\\\\main\\\\main.cpp\")",
+      "PowerShell(Get-PSDrive -PSProvider FileSystem | Select-Object Name, @{N='TotalGB';E={[math]::Round\\($_.Used/1GB+$_.Free/1GB, 1\\)}}, @{N='FreeGB';E={[math]::Round\\($_.Free/1GB, 1\\)}} | Format-Table -AutoSize)",
+      "PowerShell([System.Environment]::GetFolderPath\\('Desktop'\\); Write-Host \"---\"; \\(Get-ComputerInfo\\).OsArchitecture; Write-Host \"---\"; Get-ComputerInfo | Select-Object WindowsVersion, OsName, CsTotalPhysicalMemory, BiosFirmwareType)",
+      "PowerShell(wsl --list --verbose 2>&1)",
+      "Bash(git submodule *)",
+      "Bash(git rm *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(Select-Object -Last 5)",
+      "Bash(git reset *)"
     ]
   }
 }
